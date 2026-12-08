@@ -107,3 +107,10 @@ def test_review_verdicts():
     up = apply_verdict(sc, 'Sure: {"keep": true, "category": "sexual_activity", "severity": "high"}')
     assert up.score >= 90
     assert apply_verdict(sc, "not json") is sc   # unclear answer keeps the scene
+
+
+def test_lone_panting_is_not_enough():
+    run = "1\n00:20:00,000 --> 00:20:02,000\n[panting]\n"
+    assert not any(x.category == "sexual_activity" for x in find_scenes(srt.parse(run)))
+    both = run + "\n2\n00:20:10,000 --> 00:20:12,000\n[moaning]\n"
+    assert any(x.category == "sexual_activity" for x in find_scenes(srt.parse(both)))

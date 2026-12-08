@@ -10,7 +10,9 @@ import re
 # (category, weight, pattern) — patterns match inside sound descriptions [..] / (..)
 SOUND_CLUES: list[tuple[str, int, str]] = [
     ("sexual_activity", 90, r"\b(moan|moaning|moans|groan(s|ing)? (of )?pleasure|orgasm|climax(es|ing)?)\b"),
-    ("sexual_activity", 80, r"\b(panting|pants|breathing heavily|heavy breathing|gasping (in )?pleasure)\b"),
+    # panting / heavy breathing also happens when running or scared: needs a second clue to count
+    ("sexual_activity", 60, r"\b(panting|pants|breathing heavily|heavy breathing)\b"),
+    ("sexual_activity", 80, r"\bgasping (in )?pleasure\b"),
     ("sexual_activity", 85, r"\b(bed (creaking|squeaking|creaks|squeaks)|headboard (banging|thumping))\b"),
     ("sexual_activity", 90, r"\b(having sex|sex noises|sexual (moaning|noises))\b"),
     ("suggestive", 55, r"\b(kissing|kisses|passionate(ly)? kiss|making out|smooch(ing)?)\b"),

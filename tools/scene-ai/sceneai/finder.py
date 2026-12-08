@@ -24,6 +24,7 @@ class Settings:
     pad_after_ms: int = 10_000
     merge_gap_ms: int = 45_000    # clues closer than this belong to one scene
     min_score: int = 50           # below this a range is dropped
+    min_score_by_category: dict = field(default_factory=lambda: {"sexual_activity": 65})
     min_scene_ms: int = 15_000
 
 
@@ -46,7 +47,7 @@ def find_scenes(cues: list[Cue], s: Settings | None = None) -> list[Scene]:
                 scenes.append(_score(cat, group, s))
             group = [it] if it is not None else []
 
-    kept = [sc for sc in scenes if sc.score >= s.min_score]
+    kept = [sc for sc in scenes if sc.score >= max(s.min_score, s.min_score_by_category.get(sc.category, 0))]
     # sexual activity covers suggestive/nudity ranges it overlaps
     strong = [sc for sc in kept if sc.category == "sexual_activity"]
     kept = [sc for sc in kept if sc.category == "sexual_activity" or not any(

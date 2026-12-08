@@ -24,10 +24,13 @@ class OpenSubtitles:
         return {**self.h, **({"Authorization": f"Bearer {self.token}"} if self.token else {})}
 
     def search(self, title: str, year: int | None = None, language: str = "en") -> list[dict]:
-        params = {"query": title, "languages": language, "hearing_impaired": "include", "type": "movie"}
+        params = {"query": title.lower(), "languages": language, "hearing_impaired": "include", "type": "movie"}
         if year:
-            params["year"] = year
-        r = httpx.get(f"{API}/subtitles", headers=self._headers(), params=params, timeout=30)
+            params["year"] = str(year)
+        # The API redirects (301) unless parameters are sorted and lowercase.
+        params = dict(sorted(params.items()))
+        r = httpx.get(f"{API}/subtitles", headers=self._headers(), params=params, timeout=30,
+                      follow_redirects=True)
         r.raise_for_status()
         items = r.json().get("data", [])
         # hearing-impaired first, then most downloaded
@@ -36,7 +39,8 @@ class OpenSubtitles:
         return items
 
     def download(self, file_id: int) -> str:
-        r = httpx.post(f"{API}/download", headers=self._headers(), json={"file_id": file_id}, timeout=30)
+        r = httpx.post(f"{API}/download", headers=self._headers(), json={"file_id": file_id}, timeout=30,
+                       follow_redirects=True)
         r.raise_for_status()
         link = r.json()["link"]
         return httpx.get(link, timeout=60, follow_redirects=True).text

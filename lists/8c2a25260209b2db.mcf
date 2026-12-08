@@ -1,0 +1,60 @@
+WEBVTT MovieContentFilter 1.1.0
+
+NOTE
+TITLE Titanic
+DURATION 03:15:01.073
+SOURCE subtitle-ai
+
+00:41:58.049 --> 00:42:39.310
+horror=medium
+
+01:40:55.027 --> 01:41:27.071
+horror=medium
+
+01:54:41.729 --> 01:55:13.064
+horror=medium
+
+02:03:12.156 --> 02:03:44.242
+sexual_activity=high
+
+02:11:28.736 --> 02:12:44.949
+horror=medium
+
+02:12:35.344 --> 02:13:06.345
+violence=medium
+
+02:14:06.727 --> 02:14:38.813
+violence=medium
+
+02:20:21.727 --> 02:20:52.520
+violence=medium
+
+02:26:45.278 --> 02:27:20.449
+violence=high
+
+02:26:50.491 --> 02:28:01.616
+horror=medium
+
+02:34:56.811 --> 02:35:28.145
+horror=medium
+
+02:36:09.675 --> 02:36:42.053
+horror=medium
+
+02:37:10.236 --> 02:37:41.571
+horror=medium
+
+02:39:03.724 --> 02:41:38.933
+horror=high
+
+02:42:38.397 --> 02:43:28.501
+horror=medium
+
+02:42:53.788 --> 02:43:25.623
+sexual_activity=high
+
+02:44:55.409 --> 02:45:38.089
+horror=medium
+
+02:49:14.418 --> 02:50:18.661
+sexual_activity=high

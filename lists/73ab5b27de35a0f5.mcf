@@ -1,0 +1,42 @@
+WEBVTT MovieContentFilter 1.1.0
+
+NOTE
+TITLE Shrek
+DURATION 01:30:00.930
+SOURCE subtitle-ai
+
+00:20:18.690 --> 00:20:52.240
+horror=medium
+
+00:30:47.280 --> 00:31:19.570
+horror=medium
+
+00:32:52.780 --> 00:34:39.440
+horror=high
+
+00:35:58.340 --> 00:37:10.920
+horror=medium
+
+00:38:01.760 --> 00:39:04.710
+horror=high
+
+00:39:36.100 --> 00:40:38.970
+horror=high
+
+00:39:50.360 --> 00:40:24.120
+sexual_activity=high
+
+00:43:13.030 --> 00:43:47.530
+horror=medium
+
+00:51:13.010 --> 00:51:47.470
+suggestive=medium
+
+00:52:24.620 --> 00:52:57.250
+sexual_activity=high
+
+01:01:04.140 --> 01:01:35.890
+horror=medium
+
+01:10:33.120 --> 01:11:19.770
+sexual_activity=high

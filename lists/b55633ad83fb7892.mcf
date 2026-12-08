@@ -1,0 +1,57 @@
+WEBVTT MovieContentFilter 1.1.0
+
+NOTE
+TITLE The Notebook
+DURATION 02:02:04.904
+SOURCE subtitle-ai
+
+00:14:24.323 --> 00:14:55.290
+horror=medium
+
+00:14:29.695 --> 00:15:16.304
+sexual_activity=high
+
+00:15:47.072 --> 00:16:18.699
+horror=medium
+
+00:27:45.456 --> 00:28:16.423
+horror=medium
+
+00:35:47.938 --> 00:36:19.303
+horror=medium
+
+00:50:45.268 --> 00:51:17.236
+horror=medium
+
+00:52:22.365 --> 00:52:54.128
+horror=medium
+
+01:00:29.719 --> 01:01:01.311
+sexual_activity=high
+
+01:16:39.731 --> 01:17:11.790
+horror=medium
+
+01:19:45.083 --> 01:20:16.311
+sexual_activity=high
+
+01:25:16.147 --> 01:25:47.774
+horror=medium
+
+01:27:16.701 --> 01:27:48.328
+horror=medium
+
+01:32:40.858 --> 01:33:12.291
+sexual_activity=high
+
+01:45:55.786 --> 01:46:27.151
+horror=medium
+
+01:52:30.780 --> 01:53:02.270
+horror=medium
+
+01:53:26.870 --> 01:53:58.235
+horror=medium
+
+01:54:58.661 --> 01:55:30.026
+horror=medium

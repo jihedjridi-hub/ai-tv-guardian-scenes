@@ -1,0 +1,18 @@
+WEBVTT MovieContentFilter 1.1.0
+
+NOTE
+TITLE Pretty Woman
+DURATION 02:04:34.889
+SOURCE subtitle-ai
+
+00:29:16.866 --> 00:29:49.835
+suggestive=medium
+
+00:35:00.799 --> 00:35:33.359
+suggestive=medium
+
+01:05:18.193 --> 01:05:50.093
+horror=medium
+
+02:00:15.903 --> 02:00:47.996
+sexual_activity=high

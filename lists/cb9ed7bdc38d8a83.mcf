@@ -1,0 +1,45 @@
+WEBVTT MovieContentFilter 1.1.0
+
+NOTE
+TITLE Fifty Shades of Grey
+DURATION 02:00:10.244
+SOURCE subtitle-ai
+
+00:09:47.816 --> 00:10:18.816
+sexual_activity=high
+
+00:36:05.100 --> 00:36:46.402
+sexual_activity=medium
+
+00:37:14.586 --> 00:37:46.170
+violence=medium
+
+00:43:01.182 --> 00:43:32.182
+sexual_activity=high
+
+00:46:01.154 --> 00:46:32.654
+suggestive=medium
+
+00:49:04.378 --> 00:50:16.419
+sexual_activity=high
+
+01:02:34.479 --> 01:03:06.313
+sexual_activity=high
+
+01:03:24.613 --> 01:05:35.129
+sexual_activity=high
+
+01:19:08.055 --> 01:20:01.953
+sexual_activity=high
+
+01:28:50.887 --> 01:29:22.138
+sexual_activity=high
+
+01:29:39.936 --> 01:30:10.936
+sexual_activity=high
+
+01:47:14.448 --> 01:47:45.740
+sexual_activity=high
+
+01:54:20.248 --> 01:54:51.408
+sexual_activity=high

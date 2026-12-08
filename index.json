@@ -1,0 +1,40 @@
+{
+ "titles": {
+  "fifty shades of grey": {
+   "file": "lists/cb9ed7bdc38d8a83.mcf",
+   "scenes": 13,
+   "sdh": true,
+   "source": "subtitle-ai",
+   "title": "Fifty Shades of Grey"
+  },
+  "pretty woman": {
+   "file": "lists/5245dfa2c574f219.mcf",
+   "scenes": 4,
+   "sdh": true,
+   "source": "subtitle-ai",
+   "title": "Pretty Woman"
+  },
+  "shrek": {
+   "file": "lists/73ab5b27de35a0f5.mcf",
+   "scenes": 12,
+   "sdh": true,
+   "source": "subtitle-ai",
+   "title": "Shrek"
+  },
+  "the notebook": {
+   "file": "lists/b55633ad83fb7892.mcf",
+   "scenes": 17,
+   "sdh": true,
+   "source": "subtitle-ai",
+   "title": "The Notebook"
+  },
+  "titanic": {
+   "file": "lists/8c2a25260209b2db.mcf",
+   "scenes": 18,
+   "sdh": true,
+   "source": "subtitle-ai",
+   "title": "Titanic"
+  }
+ },
+ "version": 1
+}

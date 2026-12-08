@@ -1,0 +1,53 @@
+"""Makes scene lists for titles.txt entries that are not in index.json yet."""
+import json
+import sys
+from pathlib import Path
+
+from sceneai import opensubtitles, pipeline, review
+
+ROOT = Path(__file__).resolve().parent.parent
+MAX_PER_RUN = int(sys.argv[1]) if len(sys.argv) > 1 else 5
+
+
+def wanted():
+    for line in (ROOT / "titles.txt").read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        title, _, year = (p.strip() for p in line.partition("|"))
+        yield title, int(year) if year.isdigit() else None
+
+
+def main() -> int:
+    client = opensubtitles.from_env()
+    if client is None:
+        print("SCENEAI_OPENSUBTITLES_KEY secret is missing", file=sys.stderr)
+        return 2
+    idx_path = ROOT / "index.json"
+    done = set(json.loads(idx_path.read_text())["titles"]) if idx_path.exists() else set()
+    reviewer = review.from_env()
+    made = 0
+    for title, year in wanted():
+        if pipeline.title_key(title) in done or made >= MAX_PER_RUN:
+            continue
+        try:
+            items = client.search(title, year)
+            if not items:
+                print(f"SKIP {title}: no subtitles found")
+                continue
+            text = client.download(items[0]["attributes"]["files"][0]["file_id"])
+            res = pipeline.build(title, text, reviewer)
+            pipeline.publish(res, ROOT)
+            made += 1
+            print(f"OK   {title}: {len(res.scenes)} scenes, hearing-impaired: {res.sdh}")
+            for sc in res.scenes:
+                print(f"       {pipeline.mcf.ts(sc.start_ms)} - {pipeline.mcf.ts(sc.end_ms)} "
+                      f"{sc.category} ({sc.score}) {', '.join(sc.evidence[:3])}")
+        except Exception as e:  # keep going with the next title
+            print(f"FAIL {title}: {e}")
+    print(f"Made {made} new lists")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

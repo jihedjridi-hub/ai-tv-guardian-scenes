@@ -1,0 +1,8 @@
+# One film per line: Title | Year
+# The workflow makes a scene list for every title not already in index.json
+# (free subtitle key: about 5 new titles per day).
+Titanic | 1997
+The Notebook | 2004
+Pretty Woman | 1990
+Fifty Shades of Grey | 2015
+Shrek | 2001

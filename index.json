@@ -1,11 +1,42 @@
 {
  "titles": {
+  "a travers ma fenetre": {
+   "alias_of": "Through My Window",
+   "file": "lists/7fc540969886dfe4.mcf",
+   "scenes": 3,
+   "sdh": true,
+   "source": "subtitle-ai",
+   "title": "Through My Window"
+  },
+  "a traves de mi ventana": {
+   "alias_of": "Through My Window",
+   "file": "lists/7fc540969886dfe4.mcf",
+   "scenes": 3,
+   "sdh": true,
+   "source": "subtitle-ai",
+   "title": "Through My Window"
+  },
+  "atraves da minha janela": {
+   "alias_of": "Through My Window",
+   "file": "lists/7fc540969886dfe4.mcf",
+   "scenes": 3,
+   "sdh": true,
+   "source": "subtitle-ai",
+   "title": "Through My Window"
+  },
   "fifty shades of grey": {
    "file": "lists/cb9ed7bdc38d8a83.mcf",
    "scenes": 13,
    "sdh": true,
    "source": "subtitle-ai",
    "title": "Fifty Shades of Grey"
+  },
+  "lust stories": {
+   "file": "lists/7b3f823c2fa799c4.mcf",
+   "scenes": 3,
+   "sdh": true,
+   "source": "subtitle-ai",
+   "title": "Lust Stories"
   },
   "pretty woman": {
    "file": "lists/5245dfa2c574f219.mcf",
@@ -28,12 +59,27 @@
    "source": "subtitle-ai",
    "title": "The Notebook"
   },
+  "through my window": {
+   "file": "lists/7fc540969886dfe4.mcf",
+   "scenes": 3,
+   "sdh": true,
+   "source": "subtitle-ai",
+   "title": "Through My Window"
+  },
   "titanic": {
    "file": "lists/8c2a25260209b2db.mcf",
    "scenes": 18,
    "sdh": true,
    "source": "subtitle-ai",
    "title": "Titanic"
+  },
+  "من خلال نافذتي": {
+   "alias_of": "Through My Window",
+   "file": "lists/7fc540969886dfe4.mcf",
+   "scenes": 3,
+   "sdh": true,
+   "source": "subtitle-ai",
+   "title": "Through My Window"
   }
  },
  "version": 1

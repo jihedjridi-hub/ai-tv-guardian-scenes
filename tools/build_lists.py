@@ -34,7 +34,12 @@ def main() -> int:
         if pipeline.title_key(title) in done or made >= MAX_PER_RUN:
             continue
         try:
-            items = client.search(title, year)
+            # try the main title, then the other names, then without the year
+            items = []
+            for q, y in [(title, year)] + [(a, year) for a in aliases] + [(title, None)]:
+                items = client.search(q, y)
+                if items:
+                    break
             if not items:
                 print(f"SKIP {title}: no subtitles found")
                 continue

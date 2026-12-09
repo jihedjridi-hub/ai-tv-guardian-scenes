@@ -18,7 +18,8 @@ def wanted():
         title = parts[0]
         year = int(parts[1]) if len(parts) > 1 and parts[1].isdigit() else None
         aliases = [a.strip() for a in parts[2].split(";") if a.strip()] if len(parts) > 2 else []
-        yield title, year, aliases
+        imdb = parts[3] if len(parts) > 3 and parts[3].startswith("tt") else None
+        yield title, year, aliases, imdb
 
 
 def main() -> int:
@@ -30,13 +31,13 @@ def main() -> int:
     done = set(json.loads(idx_path.read_text())["titles"]) if idx_path.exists() else set()
     reviewer = review.from_env()
     made = 0
-    for title, year, aliases in wanted():
+    for title, year, aliases, imdb in wanted():
         if pipeline.title_key(title) in done or made >= MAX_PER_RUN:
             continue
         try:
             # try the main title, then the other names, then without the year
-            items = []
-            for q, y in [(title, year)] + [(a, year) for a in aliases] + [(title, None)]:
+            items = client.search(title, imdb_id=imdb) if imdb else []
+            for q, y in ([] if items else [(title, year)] + [(a, year) for a in aliases] + [(title, None)]):
                 items = client.search(q, y)
                 if items:
                     break

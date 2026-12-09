@@ -23,10 +23,15 @@ class OpenSubtitles:
     def _headers(self):
         return {**self.h, **({"Authorization": f"Bearer {self.token}"} if self.token else {})}
 
-    def search(self, title: str, year: int | None = None, language: str = "en") -> list[dict]:
-        params = {"query": title.lower(), "languages": language, "hearing_impaired": "include", "type": "movie"}
-        if year:
-            params["year"] = str(year)
+    def search(self, title: str, year: int | None = None, language: str = "en",
+               imdb_id: str | None = None) -> list[dict]:
+        params = {"languages": language, "hearing_impaired": "include"}
+        if imdb_id:
+            params["imdb_id"] = imdb_id.lower().removeprefix("tt").lstrip("0")
+        else:
+            params.update({"query": title.lower(), "type": "movie"})
+            if year:
+                params["year"] = str(year)
         # The API redirects (301) unless parameters are sorted and lowercase.
         params = dict(sorted(params.items()))
         r = httpx.get(f"{API}/subtitles", headers=self._headers(), params=params, timeout=30,

@@ -1,0 +1,51 @@
+WEBVTT MovieContentFilter 1.1.0
+
+NOTE
+TITLE 365 Days
+DURATION 01:53:51.708
+SOURCE subtitle-ai
+
+00:02:41.625 --> 00:03:15.000
+violence=high
+
+00:09:08.125 --> 00:09:40.583
+suggestive=medium
+
+00:11:44.042 --> 00:12:16.833
+sexual_activity=high
+
+00:12:45.042 --> 00:13:26.458
+sexual_activity=high
+
+00:15:34.042 --> 00:16:04.875
+suggestive=medium
+
+00:17:15.917 --> 00:18:29.917
+suggestive=medium
+
+00:30:07.125 --> 00:30:38.333
+violence=medium
+
+00:56:27.333 --> 00:57:13.500
+sexual_activity=high
+
+01:05:52.375 --> 01:06:23.667
+horror=medium
+
+01:08:53.208 --> 01:10:48.750
+sexual_activity=high
+
+01:11:09.042 --> 01:11:53.792
+sexual_activity=high
+
+01:17:26.292 --> 01:17:57.250
+suggestive=medium
+
+01:18:55.917 --> 01:19:49.625
+sexual_activity=high
+
+01:33:43.250 --> 01:34:42.292
+sexual_activity=high
+
+01:42:02.792 --> 01:42:34.667
+horror=medium

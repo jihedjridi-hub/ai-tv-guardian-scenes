@@ -1,5 +1,60 @@
 {
  "titles": {
+  "365 days": {
+   "file": "lists/73130243bfd0b537.mcf",
+   "scenes": 15,
+   "sdh": true,
+   "source": "subtitle-ai",
+   "title": "365 Days"
+  },
+  "365 dias": {
+   "alias_of": "365 Days",
+   "file": "lists/73130243bfd0b537.mcf",
+   "scenes": 15,
+   "sdh": true,
+   "source": "subtitle-ai",
+   "title": "365 Days"
+  },
+  "365 dni": {
+   "alias_of": "365 Days",
+   "file": "lists/73130243bfd0b537.mcf",
+   "scenes": 15,
+   "sdh": true,
+   "source": "subtitle-ai",
+   "title": "365 Days"
+  },
+  "365 giorni": {
+   "alias_of": "365 Days",
+   "file": "lists/73130243bfd0b537.mcf",
+   "scenes": 15,
+   "sdh": true,
+   "source": "subtitle-ai",
+   "title": "365 Days"
+  },
+  "365 jours": {
+   "alias_of": "365 Days",
+   "file": "lists/73130243bfd0b537.mcf",
+   "scenes": 15,
+   "sdh": true,
+   "source": "subtitle-ai",
+   "title": "365 Days"
+  },
+  "365 يوم": {
+   "alias_of": "365 Days",
+   "file": "lists/73130243bfd0b537.mcf",
+   "scenes": 15,
+   "sdh": true,
+   "source": "subtitle-ai",
+   "title": "365 Days"
+  },
+  "365 يوما": {
+   "alias_of": "365 Days",
+   "file": "lists/73130243bfd0b537.mcf",
+   "scenes": 15,
+   "sdh": true,
+   "source": "subtitle-ai",
+   "title": "365 Days"
+  },
   "a travers ma fenetre": {
    "alias_of": "Through My Window",
    "file": "lists/7fc540969886dfe4.mcf",

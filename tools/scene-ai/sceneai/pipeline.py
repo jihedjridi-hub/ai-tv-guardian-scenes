@@ -46,8 +46,11 @@ def build(title: str, subtitle_text: str, reviewer: Reviewer | None = None,
                   mcf.write(title, scenes, duration))
 
 
-def publish(result: Result, out_dir: Path) -> Path:
-    """Writes lists/<hash>.mcf and updates index.json (title_key -> file) for the TV app."""
+def publish(result: Result, out_dir: Path, aliases: list[str] | None = None) -> Path:
+    """Writes lists/<hash>.mcf and updates index.json (title_key -> file) for the TV app.
+
+    aliases: other names the streaming app may show (translated titles); they point to the same list.
+    """
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "lists").mkdir(exist_ok=True)
     key = title_key(result.title)
@@ -56,7 +59,11 @@ def publish(result: Result, out_dir: Path) -> Path:
     path.write_text(result.mcf_text, encoding="utf-8")
     idx_path = out_dir / "index.json"
     idx = json.loads(idx_path.read_text()) if idx_path.exists() else {"version": 1, "titles": {}}
-    idx["titles"][key] = {"title": result.title, "file": f"lists/{name}", "scenes": len(result.scenes),
-                          "source": "subtitle-ai", "sdh": result.sdh}
+    entry = {"title": result.title, "file": f"lists/{name}", "scenes": len(result.scenes),
+             "source": "subtitle-ai", "sdh": result.sdh}
+    idx["titles"][key] = entry
+    for a in aliases or []:
+        if title_key(a) and title_key(a) != key:
+            idx["titles"][title_key(a)] = {**entry, "alias_of": result.title}
     idx_path.write_text(json.dumps(idx, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
     return path

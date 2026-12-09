@@ -114,3 +114,11 @@ def test_lone_panting_is_not_enough():
     assert not any(x.category == "sexual_activity" for x in find_scenes(srt.parse(run)))
     both = run + "\n2\n00:20:10,000 --> 00:20:12,000\n[moaning]\n"
     assert any(x.category == "sexual_activity" for x in find_scenes(srt.parse(both)))
+
+
+def test_publish_aliases(tmp_path):
+    res = pipeline.build("365 Days", "1\n00:10:00,000 --> 00:10:02,000\n[moaning]\n")
+    pipeline.publish(res, tmp_path, ["365 dni", "365 jours", "365 Days!"])
+    titles = json.loads((tmp_path / "index.json").read_text())["titles"]
+    assert set(titles) == {"365 days", "365 dni", "365 jours"}
+    assert titles["365 jours"]["file"] == titles["365 days"]["file"]

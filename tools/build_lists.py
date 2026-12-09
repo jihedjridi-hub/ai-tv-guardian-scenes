@@ -14,8 +14,11 @@ def wanted():
         line = line.strip()
         if not line or line.startswith("#"):
             continue
-        title, _, year = (p.strip() for p in line.partition("|"))
-        yield title, int(year) if year.isdigit() else None
+        parts = [p.strip() for p in line.split("|")]
+        title = parts[0]
+        year = int(parts[1]) if len(parts) > 1 and parts[1].isdigit() else None
+        aliases = [a.strip() for a in parts[2].split(";") if a.strip()] if len(parts) > 2 else []
+        yield title, year, aliases
 
 
 def main() -> int:
@@ -27,7 +30,7 @@ def main() -> int:
     done = set(json.loads(idx_path.read_text())["titles"]) if idx_path.exists() else set()
     reviewer = review.from_env()
     made = 0
-    for title, year in wanted():
+    for title, year, aliases in wanted():
         if pipeline.title_key(title) in done or made >= MAX_PER_RUN:
             continue
         try:
@@ -37,7 +40,7 @@ def main() -> int:
                 continue
             text = client.download(items[0]["attributes"]["files"][0]["file_id"])
             res = pipeline.build(title, text, reviewer)
-            pipeline.publish(res, ROOT)
+            pipeline.publish(res, ROOT, aliases)
             made += 1
             print(f"OK   {title}: {len(res.scenes)} scenes, hearing-impaired: {res.sdh}")
             for sc in res.scenes:
